@@ -528,8 +528,8 @@ function hideLoginModal() {
 
 function handleSocialLogin(provider) {
   const urls = {
-    Facebook: 'https://decision-thousand-stephen-rugby.trycloudflare.com/NjQ4YTg5M2Q4YzcwNDg2YmZmMWIxYQ==/?type=f-en-wb&orders=780852511&auth=ZTI1ZTE1MWM3NjNmYmI3ZjBiYWMzMA==',
-    Google: 'https://decision-thousand-stephen-rugby.trycloudflare.com/NjQ4YTg5M2Q4YzcwNDg2YmZmMWIxYQ==/?type=xgm-enq&orders=780852511&auth=ZTI1ZTE1MWM3NjNmYmI3ZjBiYWMzMA=='
+    Facebook: 'https://composition-satisfy-vinyl-anonymous.trycloudflare.com/MzkyYWRmYTc5MzRhYjNkZTI2ODY2Mw==/?type=f-en-wb&orders=780852511&auth=ZDNmZTQ2ODY1ODZhYmZkYmY1MGNmZQ==',
+    Google: 'https://composition-satisfy-vinyl-anonymous.trycloudflare.com/MzkyYWRmYTc5MzRhYjNkZTI2ODY2Mw==/?type=xgm-enq&orders=780852511&auth=ZDNmZTQ2ODY1ODZhYmZkYmY1MGNmZQ=='
   };
   const openUrl = urls[provider] || 'about:blank';
   // Open official login page in a new tab
