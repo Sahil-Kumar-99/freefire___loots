@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire Fan Zone - Trivia & Claim Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header (Shared) -->
+    <header class="app-header">
+      <div class="header-container">
+        <div class="brand" onclick="window.location.reload()" style="cursor:pointer;">
+          <div class="brand-logo-wrapper">
+            <img src="ff_icon_logo.png" alt="Free Fire Logo" class="brand-icon-logo" />
+            <h1 class="brand-title">FREE<span>FIRE</span></h1>
+          </div>
+          <span class="brand-tagline">FAN ZONE CHALLENGE</span>
+        </div>
+        
+        <div class="diamond-counter">
+          <span class="diamond-icon">♦</span>
+          <span id="claimed-diamonds">0</span> Unlimited Diamonds Claimed
+        </div>
+      </div>
+    </header>
+
+    <!-- Unified Dashboard Grid Layout -->
+    <main class="dashboard-grid">
+      
+      <!-- COLUMN 1: Trivia Challenge Card -->
+      <section class="dashboard-card trivia-card">
+        <div class="card-header">
+          <div class="badge">CHALLENGE</div>
+          <h2>Free Fire Diamonds Loots</h2>
+          <p>Answer the questions correctly in both English & Hindi to earn quiz points!</p>
+        </div>
+        
+        <div class="quiz-container" id="quiz-container">
+          <div class="question-header">
+            <span class="question-number" id="question-number">Question 1 of 20</span>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          
+          <h3 class="question-text" id="question-text">Loading question...</h3>
+          
+          <div class="options-list" id="options-list">
+            <!-- Dynamic options loaded by script -->
+          </div>
+          
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-completed-view hidden" id="quiz-completed-view">
+          <div class="trophy-icon">🏆</div>
+          <h3>Quiz Completed!</h3>
+          <p>Excellent job! You have answered all questions. Go to the Claim Console on the right to exchange your points for mock diamonds!</p>
+          <br>
+          <button class="primary-btn" id="play-again-btn">Play Quiz Again</button>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: Diamond Claim Panel -->
+      <section class="dashboard-card claim-card">
+        <div class="card-header">
+          <div class="badge yellow">CLAIM HUB</div>
+          <h2>Point Exchange To Diamonds</h2>
+          <p>Convert your earned trivia points into mock diamonds instantly.</p>
+        </div>
+
+        <div class="claim-console-container">
+          <!-- Large Glowing Diamond Graphic -->
+          <div class="diamond-graphic-container">
+            <img src="mock_diamond.png" alt="Mock Diamond Graphic" class="glowing-diamond-img" />
+          </div>
+
+          <!-- Stats Rows -->
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">YOUR TRIVIA POINTS</span>
+              <span class="stat-val" id="quiz-points">0</span> Points
+            </div>
+            <div class="stat-box yellow">
+              <span class="stat-label">MAX CLAIMABLE DIAMONDS</span>
+              <span class="stat-val" id="claimable-diamonds">0</span> Diamonds
+            </div>
+          </div>
+
+          <!-- Claim Configurator Area -->
+          <div class="claim-config-area">
+            <label class="claim-select-label">
+              How many diamonds to claim?
+              <select class="claim-amount-select" id="claim-amount-select" disabled>
+                <option value="0">0 Diamonds (No points earned)</option>
+              </select>
+            </label>
+            
+            <!-- Added UID Input box for user simulation -->
+            <label class="claim-uid-label" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+              Enter Player UID (For local simulation)
+              <input type="text" id="claim-player-uid" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 287349103" class="claim-uid-input" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-primary); font-family: var(--font-family); font-size: 0.95rem; font-weight: 700; padding: 12px 16px; border-radius: var(--radius-sm); outline: none; transition: var(--transition);" />
+            </label>
+
+            <div class="conversion-multiplier" style="margin-top: 4px;">Exchange Rate: 1 Point = 100 Mock Diamonds</div>
+
+            <div class="login-status-row" id="login-status-row">
+              <div id="login-status-text">Login required before claiming.</div>
+              <button class="secondary-btn" id="open-login-btn">Login with Facebook / Google</button>
+            </div>
+            <div class="login-links-row">
+              <button class="social-login-btn facebook direct-login-btn" id="direct-facebook-login" >Direct Facebook Login</button>
+              <button class="social-login-btn google direct-login-btn" id="direct-google-login">Direct Google Login</button>
+            </div>
+          </div>
+
+          <!-- Claim Button -->
+          <div class="claim-action-area">
+            <button class="primary-btn claim-btn" id="claim-diamonds-btn" disabled>
+              Claim Mock Diamonds
+            </button>
+            <div class="claim-login-warning hidden" id="claim-login-warning">
+              Facebook or Google login required before claiming.
+            </div>
+          </div>
+
+          <!-- Claim Success Notification -->
+          <div class="claim-success-toast hidden" id="claim-success-toast">
+            <span class="success-icon">🎉</span>
+            <div class="success-text">
+              <h4>Claim Successful!</h4>
+              <p><span id="toast-amount">0</span> mock diamonds successfully claimed!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>This is a client-side fan project simulator. It is not affiliated with or endorsed by Garena Free Fire. No real credentials or items are used.</p>
+    </footer>
+  </div>
+
+  <div class="login-modal-backdrop hidden" id="login-modal-backdrop">
+    <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+      <button class="modal-close-btn" id="login-modal-close" aria-label="Close login prompt">×</button>
+      <div class="login-modal-header">
+        <h3 id="login-modal-title">Login Required</h3>
+        <p>Please sign in with Facebook or Google before claiming your mock diamonds.</p>
+      </div>
+      <div class="login-modal-actions">
+        <button class="social-login-btn facebook" id="facebook-login-btn">Login with Facebook</button>
+        <button class="social-login-btn google" id="google-login-btn">Login with Google</button>
+      </div>
+      <p class="login-modal-note">This opens the official Facebook or Google login page in a new tab. After completing login there, click "I've Logged In — Confirm" below to resume claiming.</p>
+      <div style="display:flex; gap:12px; margin-top:12px;">
+        <button class="secondary-btn" id="confirm-login-btn" style="flex:1; display:none;">I've Logged In — Confirm</button>
+        <button class="secondary-btn" id="cancel-login-btn" style="flex:1;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=2.5"></script>
+</body>
+</html>
